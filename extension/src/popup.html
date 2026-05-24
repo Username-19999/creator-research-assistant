@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Research Assistant</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main>
+    <h1>Creator Research Assistant</h1>
+    <p id="status" class="status">Parsing current page...</p>
+    <p id="requiredProgress" class="progress">Required fields: 0/8 complete</p>
+
+    <section class="group">
+      <h2>Profile Info</h2>
+      <label>Creator Name / ID<input id="creator_name" /></label>
+      <label>Platform<input id="platform" /></label>
+      <label>Profile URL<input id="profile_url" /></label>
+      <label>Follower Count<input id="follower_count" placeholder="e.g. 24.7K" /></label>
+      <label>Contact Info<input id="contact_info" placeholder="Public email, phone, or social contact" /></label>
+      <label>Evidence URL<input id="evidence_url" /></label>
+    </section>
+
+    <section class="group">
+      <h2>Classification</h2>
+      <label>Category<select id="category"></select></label>
+      <label>Sub Category<input id="sub_category" /></label>
+      <label>Region
+        <select id="region">
+          <option value="">Select region</option>
+          <option value="CN">CN</option>
+          <option value="Overseas">Overseas</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+      <label>Industry / Niche<select id="industry_niche"></select></label>
+      <label>Creator Role<select id="creator_role"></select></label>
+    </section>
+
+    <section class="group">
+      <h2>Project Fit</h2>
+      <label>Project Brief<textarea id="project_brief" rows="3"></textarea></label>
+      <label>Target Audience<textarea id="target_audience" rows="3"></textarea></label>
+      <label>Business Fit
+        <select id="business_fit">
+          <option value="Needs Review">Needs Review</option>
+          <option value="Yes">Yes</option>
+          <option value="No">No</option>
+        </select>
+      </label>
+      <label>Fit Reason<textarea id="fit_reason" rows="3"></textarea></label>
+    </section>
+
+    <section class="group">
+      <h2>Research Summary</h2>
+      <label>Profile Bio<textarea id="profile_bio" rows="2"></textarea></label>
+      <label>Content Focus<textarea id="content_focus" rows="3"></textarea></label>
+      <label>Evidence Posts<textarea id="evidence_posts" rows="4"></textarea></label>
+      <label>Audience Hypothesis<textarea id="audience_hypothesis" rows="3"></textarea></label>
+      <label>Outreach Angle<textarea id="outreach_angle" rows="3"></textarea></label>
+    </section>
+
+    <section class="group">
+      <h2>System Fields</h2>
+      <label>Source Batch<input id="source_batch" placeholder="Optional campaign, project, or sourcing round" /></label>
+      <label>Research Note<textarea id="research_note" rows="2" placeholder="Optional manual note"></textarea></label>
+      <label>Recent Posts JSON<textarea id="recent_posts_json" rows="4"></textarea></label>
+      <section id="customOutputs" class="custom-outputs"></section>
+    </section>
+
+    <div class="actions">
+      <button id="refreshBtn" type="button">Re-Parse</button>
+      <button id="submitBtn" type="button">Save to Google Sheet</button>
+      <button id="optionsBtn" class="secondary" type="button">Options</button>
+    </div>
+
+    <p class="hint">Need setup? Open extension options and paste your Google Apps Script Web App URL. This tool only captures public information from pages you manually open.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

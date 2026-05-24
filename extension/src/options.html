@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Research Assistant Options</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 24px; color: #111827; max-width: 900px; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    h2 { font-size: 16px; margin: 24px 0 10px; }
+    p { color: #4b5563; line-height: 1.5; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    input, textarea { border: 1px solid #d1d5db; border-radius: 8px; padding: 9px 11px; font-size: 14px; }
+    textarea { min-height: 120px; resize: vertical; font-family: inherit; }
+    .templates { min-height: 180px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .actions { display: flex; gap: 10px; margin-top: 16px; }
+    button { border: 0; border-radius: 8px; background: #111827; color: #fff; padding: 9px 13px; cursor: pointer; }
+    button.secondary { background: #4b5563; }
+    #status { margin-top: 12px; font-size: 13px; color: #374151; white-space: pre-wrap; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Creator Research Assistant - Options</h1>
+  <p>Set up your Google Sheet endpoint and default research context. This extension only captures public information from pages you manually open.</p>
+
+  <h2>Google Sheet Connection</h2>
+  <div class="field">
+    <label for="webAppUrl">Google Apps Script Web App URL</label>
+    <input id="webAppUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+  </div>
+
+  <div class="field">
+    <label for="researcherName">Researcher Name</label>
+    <input id="researcherName" placeholder="Your name or team name" />
+  </div>
+
+  <h2>Project Context</h2>
+  <div class="field">
+    <label for="projectBrief">Project Brief</label>
+    <textarea id="projectBrief" placeholder="Example: We are researching creators who discuss practical AI tools for founders, operators, and knowledge workers."></textarea>
+  </div>
+
+  <div class="field">
+    <label for="targetAudience">Target Audience</label>
+    <textarea id="targetAudience" placeholder="Example: Startup founders, creators, operators, and professionals who actively try new workflow tools."></textarea>
+  </div>
+
+  <h2>Editable Presets</h2>
+  <div class="field">
+    <label for="categoryPresets">Category Presets (JSON)</label>
+    <textarea id="categoryPresets" class="templates"></textarea>
+  </div>
+
+  <div class="field">
+    <label for="questionTemplates">Custom Question Templates (JSON or one per line: column | question)</label>
+    <textarea id="questionTemplates" class="templates"></textarea>
+  </div>
+
+  <div class="actions">
+    <button id="saveBtn" type="button">Save Options</button>
+    <button id="testBtn" class="secondary" type="button">Test Google Sheet Connection</button>
+  </div>
+  <p id="status"></p>
+
+  <p>Tip: deploy the Apps Script writer as a Web App and paste the <code>/exec</code> URL here.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>

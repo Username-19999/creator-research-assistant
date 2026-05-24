@@ -1,0 +1,94 @@
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  margin: 0;
+  width: 440px;
+  color: #1f2937;
+}
+
+main {
+  padding: 14px;
+}
+
+h1 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 13px;
+  margin: 0 0 8px;
+  color: #111827;
+}
+
+.status {
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.progress {
+  background: #f3f4f6;
+  border-radius: 999px;
+  color: #4b5563;
+  font-size: 11px;
+  margin: 0 0 10px;
+  padding: 5px 8px;
+}
+
+.group {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 10px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+input, select, textarea {
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  font-size: 12px;
+  padding: 7px 8px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 7px;
+  background: #111827;
+  color: #fff;
+  padding: 9px 11px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+button#refreshBtn {
+  background: #4b5563;
+}
+
+button.secondary {
+  background: #6b7280;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.35;
+}

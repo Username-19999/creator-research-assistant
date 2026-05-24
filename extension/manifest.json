@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Creator Research Assistant",
+  "version": "1.0.0",
+  "description": "Manual creator profile research capture to Google Sheets.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://script.google.com/*",
+    "https://script.googleusercontent.com/*",
+    "https://*.x.com/*",
+    "https://*.twitter.com/*",
+    "https://*.youtube.com/*",
+    "https://*.douyin.com/*",
+    "https://*.xiaohongshu.com/*",
+    "https://*.xhslink.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Creator Research Assistant",
+    "default_popup": "src/popup.html"
+  },
+  "options_page": "src/options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.x.com/*",
+        "https://*.twitter.com/*",
+        "https://*.youtube.com/*",
+        "https://*.douyin.com/*",
+        "https://*.xiaohongshu.com/*",
+        "https://*.xhslink.com/*"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
